@@ -290,13 +290,14 @@
   }
 }
 
-/* Echo the banner's layered waves beside the reading column. */
+/* Soft, slow waves beneath the essay's paper-white body. */
 .defense-page main article {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: #294d4b;
+  background: #fffefa;
 }
+
 .defense-page main article::before,
 .defense-page main article::after {
   content: "";
@@ -304,31 +305,34 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background-size: 48rem 24rem;
+  background-size: 72rem 38rem;
   background-repeat: repeat;
 }
+
 .defense-page main article::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 384'%3E%3Cpath fill='%234f837c' d='M0 112 C128 112 256 14 384 14 S640 112 768 112 V305 C640 305 512 220 384 220 S128 305 0 305Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 384' preserveAspectRatio='none'%3E%3Cpath fill='%23d9ebe5' fill-opacity='.48' d='M0 112 C128 112 256 14 384 14 S640 112 768 112 V240 C640 240 512 154 384 154 S128 240 0 240Z'/%3E%3C/svg%3E");
 }
+
 .defense-page main article::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 384'%3E%3Cpath fill='%23b78d69' fill-opacity='.55' d='M0 73 C128 73 256 158 384 158 S640 73 768 73 V189 C640 189 512 254 384 254 S128 189 0 189Z'/%3E%3C/svg%3E");
-  background-position: 7rem 5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 768 384' preserveAspectRatio='none'%3E%3Cpath fill='%23f3dfc5' fill-opacity='.46' d='M0 73 C128 73 256 158 384 158 S640 73 768 73 V153 C640 153 512 238 384 238 S128 153 0 153Z'/%3E%3C/svg%3E");
+  background-position: 10rem 14rem;
 }
+
 .defense-story {
   width: min(100% - 2.5rem, 47rem);
   padding-inline: clamp(.7rem, 2.5vw, 2rem);
-  background: #fffbf3;
-  box-shadow: 0 0 2rem #233d3870;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .defense-page main article::before {
-    animation: defense-paper-wave 13s ease-in-out infinite alternate;
+    animation: defense-paper-wave 32s ease-in-out infinite alternate;
   }
   .defense-page main article::after {
-    animation: defense-paper-wave 17s ease-in-out infinite alternate-reverse;
+    animation: defense-paper-wave 40s ease-in-out infinite alternate-reverse;
   }
 }
+
 @keyframes defense-paper-wave {
-  from { background-position: -8rem 2rem; }
-  to { background-position: 12rem 9rem; }
+  from { background-position: -8rem 3rem; }
+  to { background-position: 12rem 12rem; }
 }
