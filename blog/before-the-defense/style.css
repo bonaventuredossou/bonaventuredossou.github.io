@@ -319,8 +319,20 @@
 }
 
 .defense-story {
-  width: min(100% - 2.5rem, 47rem);
-  padding-inline: clamp(.7rem, 2.5vw, 2rem);
+  width: min(100% - clamp(2rem, 7vw, 6rem), 64rem);
+  padding-inline: clamp(.25rem, 1vw, .75rem);
+}
+
+@media (min-width: 768px) {
+  .defense-story > p, .defense-story > section > p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+.defense-figure {
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
