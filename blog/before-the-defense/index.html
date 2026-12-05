@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I’m Officially a Doctor! | Bonaventure F. P. Dossou</title>
+  <meta name="description" content="A personal essay on seven years of AI research, working on Fon, and what it means to be called an expert.">
+  <link rel="stylesheet" href="../assets/blog.css">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="motion.js"></script>
+</head>
+<body class="defense-page">
+  <a class="skip-link" href="#main">Skip to the essay</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html"><span class="brand-mark">BD</span><span>Bonaventure F. P. Dossou</span></a>
+    <nav aria-label="Primary navigation"><a href="../index.html">Research Notes</a></nav>
+  </header>
+  <main id="main">
+    <article>
+      <header class="defense-cover">
+        <div class="defense-wrap">
+          <h1>I’m officially <em>a doctor!</em></h1>
+          <p class="defense-degree">Doctor of Philosophy (Ph.D.) in Computer Science</p>
+          <p>Okay, I got ahead of myself. My thesis is submitted, and my defense is in January. I’m excited enough to try the title out loud. I’m also a little confused. Will people hear something different when I say the same things with “Dr.” in front of my name?</p>
+          <p class="defense-byline">Bonaventure F. P. Dossou <span aria-hidden="true">·</span> <time datetime="2026-12">December 2026</time></p>
+        </div>
+      </header>
+
+      <div class="defense-wrap defense-story">
+        <p class="defense-opening">I’ve spent more than seven years working in AI, and I finally have a month for my PhD defense. When I met with my supervisor, Jackie Cheung, I thought we’d mostly talk about getting to January. I ended up asking him what he thought would change when I became a doctor.</p>
+        <p>He thought I’d still be much the same person. Other people might see me differently. So I asked him a version of the question that was actually bothering me. If I hesitate to call myself an AI expert now, am I supposed to feel differently once I have a PhD?</p>
+
+        <figure class="journey-sketch" data-motion>
+          <ol class="journey-places" aria-label="The route from Benin to McGill">
+            <li><strong>Benin</strong><span>Home</span></li>
+            <li><strong>Kazan</strong><span>Mathematics &amp; a voice note</span></li>
+            <li><strong>Bremen</strong><span>The FFR guy</span></li>
+            <li><strong>Montreal</strong><span>A thesis to defend</span></li>
+          </ol>
+          <figcaption>I left Benin in 2015. The question that stayed with me came from home.</figcaption>
+        </figure>
+
+        <section aria-labelledby="fon">
+          <h2 id="fon">Voice notes from Benin</h2>
+          <p>I left Benin in 2015 on a scholarship to study in Russia. While I was studying mathematics in Kazan, my mother would send me voice notes in Fon. I’d grown up speaking mostly French. I could follow some of what she said, but a familiar word could disappear into an expression I didn’t know. There were messages I could barely understand. Years later, when a German journalist asked me how I got into translation research, that was the story I told. <a href="https://www.tagesspiegel.de/gesellschaft/panorama/wie-ein-bremer-student-mit-ki-eine-ubersetzungssoftware-entwickelte-6166174.html">The 2020 Tagesspiegel profile</a></p>
+          <figure class="voice-sketch" data-motion>
+            <div class="voice-note">
+              <span class="voice-icon" aria-hidden="true">▶</span>
+              <div class="voice-wave" aria-hidden="true"></div>
+              <strong>A voice note from home</strong>
+            </div>
+            <span class="voice-arrow" aria-hidden="true">↳</span>
+            <div class="voice-question">How do you train a translator when the examples you need are barely available?</div>
+            <figcaption>The waveform is illustrative. The question became real work: first a Fon–French corpus and translation model, then speech recognition.</figcaption>
+          </figure>
+          <p>I didn’t arrive in Russia with a plan to study African language technology. My undergraduate thesis was on recognizing emotion in speech. I was also experimenting with computer vision, including a system that tried to identify places from photographs. In a piece I wrote in 2020, I was proud that I’d taken that work from eight cities around the world to five more in Africa. I sounded excited about almost everything a computer could learn to do. I still recognize that part of myself. <a href="https://medium.com/masakhane/2020-my-year-of-fame-909f6cc670ed">My 2020 Masakhane essay</a></p>
+          <p>I met Chris Emezue in Russia. We were both studying mathematics when we joined Masakhane, where we met people who were already figuring out how to collect data, train translation systems, and share what they learned for African languages. Think about what it means to be an undergraduate with a problem from home and find people who take that problem seriously enough to help you work on it. That was my introduction to a research community. <a href="https://voertaal.nu/masakhane-leads-the-way-for-low-resourced-african-languages-online/">Our 2021 Voertaal interview</a></p>
+        </section>
+
+        <section aria-labelledby="bremen">
+          <h2 id="bremen">The FFR guy in Bremen</h2>
+          <p>To train a Fon–French translation model, Chris and I had to find examples of the same thing said in both languages. We drew on an old Bible translation and gathered examples through questionnaires. We had to decide how to represent the marks Fon uses to distinguish sounds and tones. In June 2020 we released the FFR paper, the dataset, and the model so other people could build on them. There’s a very concrete kind of satisfaction in putting a dataset online after spending so long wondering where you could possibly get one. <a href="https://arxiv.org/abs/2006.09217">The FFR paper</a> · <a href="https://podcasts.apple.com/au/podcast/solutions-journalism-the-african-babelfish/id73802620?i=1000669564791">BBC World Service’s The African Babelfish</a></p>
+          <p>By the time I was doing my master’s in data engineering at Jacobs University in Bremen, I was the FFR guy online. Then I was the Fon guy. In the AI research community, whenever something about Fon came up, I was the one people tagged. I found that funny, and I liked it. Years before I had a thesis or thought of calling myself an expert, people already knew what they’d come to me for. And there was still the problem that started it all. The messages from my mother were recordings. OkwuGbé took us into speech recognition for Fon and Igbo. With MMTAfrica, we asked whether a translation system could learn across six African languages. And as the number of projects grew, we kept running into a problem anyone could encounter before training a model at all. How do you find out what other people have already made? Chris and I co-created Lanfrica to help people find the papers, datasets, and tools that were otherwise scattered across the web. <a href="https://voertaal.nu/masakhane-leads-the-way-for-low-resourced-african-languages-online/">The OkwuGbé interview</a> · <a href="https://aclanthology.org/2021.wmt-1.48/">The MMTAfrica paper</a> · <a href="https://idw-online.de/en/news?id=792498&amp;print=1">Jacobs University’s Lanfrica profile</a></p>
+          <p>In that 2020 essay, I wrote that I wanted to do a PhD somewhere around language, vision, and healthcare. I like that I hadn’t worked out exactly where yet. In Bremen, my master’s thesis was on a genomics question, and I started a research internship at Mila while I was still a master’s student. At the same time, I was working with collaborators on AfroLM. We pretrained a model from scratch across 23 African languages and used active learning to select training data. In the paper, we reported that it could outperform several multilingual baselines on downstream tasks with substantially less pretraining data. That gave me a sharper question to bring to McGill. Under what conditions can choosing the data carefully change how much of it you need? <a href="https://mila.quebec/en/directory/bonaventure-dossou">Mila research profile</a> · <a href="https://aclanthology.org/2022.sustainlp-1.11/">The AfroLM paper</a></p>
+        </section>
+
+        <figure class="research-notebook" data-motion>
+          <h2>Where the work converged</h2>
+          <div class="research-merge">
+            <div><strong>Build the resources</strong><span>FFR · OkwuGbé · Lanfrica</span><p>What can we collect, record, or make easier to find?</p></div>
+            <div><strong>Learn from fewer examples</strong><span>AfroLM · active learning for speech</span><p>Which examples would help a model improve?</p></div>
+          </div>
+          <div class="research-arrows" aria-hidden="true"><span>↘</span><span>↙</span></div>
+          <div class="research-merge-result"><strong>Decide what evidence is worth the cost</strong><span>Annotation time · training compute · evaluation budget</span></div>
+          <figcaption>Looking back, this is where the work on Fon and the methods in my thesis meet. Once I knew what it took to get the evidence, I wanted to know which evidence to spend that effort on.</figcaption>
+        </figure>
+
+        <section aria-labelledby="phd">
+          <h2 id="phd">The cost of saving labels</h2>
+          <p>When I started the PhD, I thought a lot about getting more out of each annotation. Then we looked at what it costs to retrain a model each time new examples come in. An active learning loop can save human effort while repeatedly spending compute on examples it has already seen. In <a href="../active-learning-and-compute/index.html">our work on fine-tuning</a>, we asked how much of that repeated training we needed. In <a href="../active-learning-with-non-uniform-costs/index.html">our work on annotation costs</a>, we asked which examples to pick when they take different amounts of human effort. A budget felt more real once we had to say what we were counting.</p>
+          <p>Speech brought the question back to something I could hear. In our study of African-accented English, we used a speech model’s uncertainty to choose which recordings to learn from. We reported lower word error rates while using less training data than the baselines we compared against. What interested me was the opportunity to ask where a system needed more help, accent by accent, instead of treating all hours of audio as interchangeable. <a href="../african-accented-asr/index.html">The speech recognition essay</a></p>
+          <p>Then I started asking similar questions about evaluation. Suppose two models look close and I have to decide which one to use. I could spend my budget refining both scores, or I could look for evidence that would settle which one is ahead. That distinction became <a href="../rankbald-active-evaluation/index.html">RankBALD</a>. With <a href="../batchrankbald-active-evaluation/index.html">BatchRankBALD</a>, Jackie and I asked what happens when the tests have to run together. Two questions can look useful alone and tell you much the same thing together. That took me right back to the problem of sending several recordings to a person with limited time. What will the next one teach us, given what we’ve already chosen?</p>
+          <p>That’s how I’d describe my research today. I work on how to train and evaluate AI systems when collecting more evidence has a cost. It took me a few years to find that sentence. I could probably have saved myself a lot of time by writing it on day one, except that I had to do the work to know what I meant by it.</p>
+        </section>
+
+        <figure class="research-notebook equation-notes" data-motion>
+          <h2>One question, three ways</h2>
+          <ol>
+            <li>
+              <strong>Which examples should we pay to label?</strong>
+              <div class="notebook-equation">
+                <math display="block">
+                  <mrow><msup><mi>S</mi><mo>⋆</mo></msup><mo>∈</mo>
+                  <munder><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo><mi mathvariant="normal">max</mi></mrow><mrow><mi>S</mi><mo>⊆</mo><mi>U</mi><mo>,</mo><mspace width=".3em"/><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><msub><mi>c</mi><mi>i</mi></msub><mo>≤</mo><mi>B</mi></mrow></munder>
+                  <mi>I</mi><mo>(</mo><mi>θ</mi><mo>;</mo><msub><mi>Y</mi><mi>S</mi></msub><mo>∣</mo><mi>D</mi><mo>)</mo></mrow>
+                </math>
+              </div>
+              <p><var>U</var> is the pool of unlabeled examples, and <var>S</var> is a batch drawn from that pool. <var>c</var><sub>i</sub> is the cost of labeling example <var>i</var>, and <var>B</var> is the available budget. We want a batch whose unknown labels <var>Y</var><sub>S</sub> tell us as much as possible about the model parameters <var>θ</var>, given the labeled data <var>D</var> we already have. <var>I</var> measures mutual information.</p>
+            </li>
+            <li>
+              <strong>What did we spend across the entire learning loop?</strong>
+              <div class="notebook-equation">
+                <math display="block">
+                  <mrow><msub><mi>C</mi><mtext>total</mtext></msub><mo>=</mo>
+                  <munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover>
+                  <mo>(</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>S</mi><mi>t</mi></msub></mrow></munder><msub><mi>c</mi><mi>i</mi></msub><mo>+</mo><msub><mi>r</mi><mi>t</mi></msub><mo>)</mo></mrow>
+                </math>
+              </div>
+              <p><var>S</var><sub>t</sub> is the batch labeled in round <var>t</var>, <var>r</var><sub>t</sub> is the cost of updating the model in that round, and <var>T</var> is the number of rounds. Here both costs use a common unit, such as money. A smaller labeling bill tells me only part of what the loop cost.</p>
+            </li>
+            <li>
+              <strong>What will this test add to the batch?</strong>
+              <div class="notebook-equation">
+                <math display="block">
+                  <mrow><msub><mi>Δ</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>(</mo><mi>j</mi><mo>∣</mo><mi>S</mi><mo>)</mo><mo>=</mo><mi>I</mi><mo>(</mo><msub><mi>Z</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>;</mo><msub><mi>Y</mi><mrow><mi>a</mi><mi>b</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>∣</mo><msub><mi>Y</mi><mrow><mi>a</mi><mi>b</mi><mo>,</mo><mi>S</mi></mrow></msub><mo>,</mo><mi>D</mi><mo>)</mo></mrow>
+                </math>
+              </div>
+              <p>Here <var>S</var> is the set of benchmark items already chosen and <var>j</var> is a candidate. <var>Z</var><sub>ab</sub> records whether model <var>a</var> outranks model <var>b</var>. The two <var>Y</var> terms are their responses to item <var>j</var> and to the items in <var>S</var>. <var>D</var> is the evaluation evidence already observed. The gain <var>Δ</var><sub>ab</sub> averages over possible answers from the unfinished batch.</p>
+            </li>
+          </ol>
+          <figcaption>A research notebook view. The first equation describes the labeling objective, the second keeps track of costs across training rounds, and the third shows the information gain for one model pair.</figcaption>
+        </figure>
+
+        <section aria-labelledby="waiting">
+          <h2 id="waiting">The missing paper</h2>
+          <p>During roughly the first two years of my PhD, I didn’t have a publication to show for my doctoral work. I worried about that. Jackie would tell me to look at the research I was doing. He thought I was doing good work, and he told me he was proud of me. I still remember that because I didn’t know how to give myself credit for work that hadn’t turned into a paper yet.</p>
+          <p>If you’re considering a PhD, or you’re in one and wondering why the papers are taking so long, I think there’s something worth keeping track of alongside the publication count. Can you explain your question more clearly than you could six months ago? Can you say what result would make you change your mind? I wish I’d asked myself those questions more often. There were months when I was getting better at research and would have told you, sincerely, that I was getting nowhere.</p>
+        </section>
+
+        <section aria-labelledby="perception">
+          <h2 id="perception">How others saw the work</h2>
+          <p>On June 27, 2024, Google announced that it was adding Fon to Google Translate as part of a rollout of 110 languages. The next day I dedicated the news to my mother. In Benin, people were posting screenshots and trying out phrases in Fongbé. BIP Radio covered that reaction, and Le Potentiel named me alongside other contributors. Four years earlier, getting hold of a single useful set of Fon–French examples had been a research project. Suddenly, anyone with the app could choose Fon from a menu and see what the system made of a phrase they knew. <a href="https://blog.google/intl/en-in/google-translate-new-languages-2024/">Google’s announcement</a> · <a href="https://bipradio.com/culture-au-benin-le-fongbe-langue-fon-desormais-traductible-sur-google/">BIP Radio</a> · <a href="https://lepotentiel.bj/?p=57331">Le Potentiel</a></p>
+          <p>My part in that story began with FFR. Chris Emezue and I made a Fon–French dataset and an early neural translation model available for others to build on. That helped make Fon a language other researchers could run experiments on and improve. I later worked on speech, tokenization, and multilingual models. Each project gave people something different to start with. The rollout came out of years of work by researchers, engineers, and Fon speakers. One moment I especially appreciated was being acknowledged by Isaac Caswell, the Google Translate engineer who wrote the launch announcement. I thanked him publicly that day, along with the people who helped. <a href="https://arxiv.org/abs/2006.09217">Our FFR paper</a> · <a href="https://www.sotwe.com/bonadossou">My June 2024 public post</a></p>
+          <p>When I think about impact, I come back to those screenshots. I had spent years seeing what a model got right and wrong in an experiment. Now people were testing it with phrases they chose themselves. If they found a translation awkward or wrong, they could point to the part that sounded off. That’s a different kind of scrutiny, and one I’d hoped the work would eventually have to face.</p>
+          <p>In 2023, I received two Best Poster Awards at the Deep Learning Indaba. In 2024, Borealis AI awarded me a PhD fellowship. In 2025, I went back to Bremen and received Constructor University’s inaugural alumni Innovator Award. This year, Oxford Global Think Tank included me in its Africa AI 100 for work on Fon and Lanfrica, and Society for AI ranked me 20th in its Top 40 Under 40. I’m proud of those things. I’ve spent years building resources and publishing research with people whose work I respect. I’d be leaving out part of the story if I pretended I couldn’t see what other people saw in it. <a href="../../index.html#recognition">Awards &amp; Honours</a> · <a href="https://constructor.university/events/homecoming-2025">Constructor’s Homecoming report</a> · <a href="https://www.oxfordthinktank.org/publications/africa-ai-100-2026">Africa AI 100</a> · <a href="https://africanaisummit.org/top-40.html">Society for AI’s Top 40</a></p>
+          <p>And yet I can write that whole paragraph more easily than I can write four words: <em>I’m an AI expert.</em> I can put my name on a paper and defend the claims in it. I can go back to Bremen and accept an award for the work. I still pause when I’m asked how I’d describe myself. If I think the research already speaks for me, what exactly am I waiting for? Is a successful defense supposed to give me permission? What would I know on the way out of the room that I didn’t know on the way in?</p>
+        </section>
+
+        <section aria-labelledby="expertise">
+          <h2 id="expertise">Jackie’s test for expertise</h2>
+          <p>I asked Jackie what he actually meant by <em>expert</em>. Here’s how I remember the exchange.</p>
+          <figure class="meeting-notes" data-motion>
+            <figcaption>From my conversation with Jackie Cheung · paraphrased</figcaption>
+            <dl>
+              <dt>Me</dt>
+              <dd>If I feel strange calling myself an expert now, what would having the PhD change?</dd>
+              <dt>Jackie</dt>
+              <dd>I think of an expert as someone who knows the fundamentals of the area they work in. They can understand a new approach, see what’s missing, and use what already exists to build something new. A person can do that with or without a PhD.</dd>
+              <dt>Me</dt>
+              <dd>That makes sense to me. And when I think of the people I’ve worked with who can do all of that, I rarely hear them introduce themselves as experts.</dd>
+            </dl>
+          </figure>
+          <p>We agreed that the title and the judgment were two different things. I wanted to know whether I could recognize the judgment in my own work as readily as I recognized it in theirs.</p>
+          <p>I turned his definition back on my own work. I know the usual argument for active learning: select examples that help you learn more from less. I’ve spent enough time with the fundamentals to ask when that argument breaks down. In one project the budget was a person’s annotation time. In another it was the compute spent on repeated fine-tuning. With RankBALD and BatchRankBALD, the question became whether the next piece of evidence could actually change a model comparison. Each time I had to know what the existing method assumed before I could explain why I wanted to change it. By Jackie’s definition, I think I can own that as expertise.</p>
+          <p>I also told him something I’d noticed working with him and with researchers I admire at Mila. I rarely heard the people I admired introduce themselves as experts. I learned what they knew from the way they reacted to an idea, especially when they found the one assumption I’d taken for granted. Jackie and I came around to much the same thought about calling yourself an expert. It feels a little strange when the work already gives people a way to see what you know.</p>
+          <p>So why does the phrase <em>AI expert</em> still make me hesitate, especially now that I hear it so often in French-speaking AI spaces? Try getting more specific. I can tell you why a transcription choice matters for Fon, what a word error rate might hide, and whose ear I’d trust to catch what the metric missed. Ask whether a fluent answer in Fon gives someone reliable advice and you’ve introduced questions about meaning, the person using the system, and the consequences of an error. The first problem taught me enough to know who else I’d want in the room for the second. <a href="../reliable-african-language-ai/index.html">When Does Language Coverage Become Reliable Support?</a></p>
+
+          <figure class="defense-figure" data-motion>
+            <h3>The Dunning–Kruger curve</h3>
+            <svg class="confidence-curve" viewBox="0 0 500 220" role="img" aria-labelledby="curve-title curve-desc">
+              <title id="curve-title">Illustrative Dunning–Kruger confidence curve</title>
+              <desc id="curve-desc">As experience grows, confidence rises quickly, falls as the person encounters gaps, and gradually recovers. This is a popular schematic with no measured values.</desc>
+              <path class="confidence-grid" d="M52 64H477 M52 110H477 M52 156H477"/>
+              <path class="confidence-axis" d="M52 37V184H477 M46 43L52 37L58 43 M471 178L477 184L471 190"/>
+              <path class="confidence-fill" d="M54 171 C80 170 95 56 145 56 C188 56 199 151 259 151 C318 151 350 100 473 85 L473 184H54Z"/>
+              <path class="confidence-line" pathLength="1" d="M54 171 C80 170 95 56 145 56 C188 56 199 151 259 151 C318 151 350 100 473 85"/>
+              <g class="confidence-points"><circle cx="145" cy="56" r="5"/><circle cx="259" cy="151" r="5"/><circle cx="473" cy="85" r="5"/></g>
+              <text x="53" y="24">Perceived confidence</text>
+              <text x="145" y="42" text-anchor="middle">Early confidence</text>
+              <text x="259" y="173" text-anchor="middle">Seeing the gaps</text>
+              <text x="469" y="69" text-anchor="end">Earned confidence</text>
+              <text x="477" y="211" text-anchor="end">Growing experience</text>
+            </svg>
+            <figcaption>The familiar rise, dip, and recovery is a popular illustration. Kruger and Dunning’s study compared performance with self-assessment on particular tasks. The curve above is schematic. The part I recognize is the dip, when learning more gives you a better view of what you still have to learn. <a href="https://pubmed.ncbi.nlm.nih.gov/10626367/">The original 1999 study</a></figcaption>
+          </figure>
+
+          <p>When someone tells me they’re a physician, it feels perfectly natural to ask what they specialize in. Maybe that’s the habit I want us to borrow in AI. If you ask me today, I’ll say I have expertise in active learning and evaluation under resource constraints. Ask me again after the defense and I’ll probably give you the same answer. I might enjoy the way you address the question a little more.</p>
+        </section>
+
+        <section aria-labelledby="automation">
+          <h2 id="automation">What am I defending?</h2>
+          <p>It’s an odd moment to finish a PhD in AI. Research agents can propose experiments, write code, run it, make figures, and draft a paper. That lowers a real barrier. I think about the student I was in Kazan and what it would have meant to get a prototype running faster, or to have help finding my way through a literature I had just entered. I want more people to be able to get to the point where they can try an idea. <a href="https://arxiv.org/abs/2408.06292">The AI Scientist research prototype</a></p>
+          <p>What I’d still want to ask that student, even if an agent gave him ten polished experiments overnight, is why he thinks any of them answers his question. An agent could run a full benchmark and produce a beautiful leaderboard. In RankBALD, the research question was whether the next test would actually help settle a close comparison. A better-looking chart wouldn’t have told us to ask that question. It came from deciding what the evaluation was for.</p>
+          <p>I don’t think these systems will replace human researchers. I do think they’ll change what it costs to do research and who gets to try. As more of the execution becomes accessible, I want a PhD to mean that I’ve practiced taking responsibility for a claim. I can explain what I chose to measure, what the result supports, and what evidence would make me revise it. That’s what I hope someone can expect of me after January, whether they use the title or my first name.</p>
+        </section>
+
+        <section aria-labelledby="january">
+          <h2 id="january">The next conversation</h2>
+          <p>When I was worried about getting a paper out, Jackie could see a researcher in the work I was doing. I can see now why he kept bringing me back to it. A publication gave other people something to read. The part that changed me was learning to stay with a question while I was still unsure of the answer.</p>
+          <p>If you’re somewhere early in that process, I hope you give a question from your own life a chance to become research. I was a math student who wanted to understand a message from home. It took meeting Chris, joining Masakhane, and doing a lot of work whose value I could only see later to find out where that question would take me. I’m grateful to my family and friends for keeping me grounded through it, and to Jackie for taking the work seriously before I had the evidence of progress I was looking for.</p>
+          <p>So am I officially a doctor? Ask me again after January. For now, I have a thesis I’m proud of, a defense to prepare for, and a message to send home.</p>
+        </section>
+
+        <nav class="defense-end" aria-label="Continue exploring">
+          <a href="../index.html">← Back to all essays</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
