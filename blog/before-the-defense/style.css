@@ -148,11 +148,17 @@
   list-style: none;
 }
 .journey-places li {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: .5rem;
+}
+.journey-line {
   position: relative;
-  padding-top: 1.35rem;
+  margin-block: .34rem;
   border-top: 2px dashed #ab6754;
 }
-.journey-places li::before {
+.journey-line::before {
   content: "";
   position: absolute;
   top: -.39rem;
@@ -166,6 +172,8 @@
 .journey-places strong, .journey-places span { display: block; line-height: 1.3; }
 .journey-places strong { color: #633b2e; }
 .journey-places span { margin-top: .25rem; font-size: .88rem; }
+.journey-places .journey-award { color: #783d2c; font-size: .8rem; }
+.journey-places .journey-note { margin-top: 0; color: #45584f; font-style: italic; }
 .journey-sketch figcaption, .voice-sketch figcaption { margin-top: 1rem; font-size: .88rem; color: #45584f; }
 .voice-sketch { background: #e7f1ed; border-color: #b9d1c7; }
 .voice-note {
