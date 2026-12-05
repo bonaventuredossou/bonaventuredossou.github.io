@@ -348,3 +348,60 @@
   from { background-position: -8rem 3rem; }
   to { background-position: 12rem 12rem; }
 }
+
+/* Two sparse fields of tiny stars drift over the waves. */
+.defense-body { position: relative; }
+.defense-body .defense-story { position: relative; }
+.defense-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.defense-stars::before,
+.defense-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.defense-stars::before {
+  --star: #5f9c86;
+  opacity: .46;
+  background:
+    radial-gradient(circle at 13% 14%, var(--star) 1.5px, transparent 2.4px),
+    radial-gradient(circle at 68% 23%, var(--star) 1px, transparent 1.9px),
+    radial-gradient(circle at 34% 62%, var(--star) 2px, transparent 2.8px),
+    radial-gradient(circle at 91% 79%, var(--star) 1.5px, transparent 2.4px);
+  background-size: 21rem 16rem;
+}
+
+.defense-stars::after {
+  --star: #ce8250;
+  opacity: .48;
+  background:
+    radial-gradient(circle at 19% 33%, var(--star) 1px, transparent 1.9px),
+    radial-gradient(circle at 49% 8%, var(--star) 1.5px, transparent 2.4px),
+    radial-gradient(circle at 78% 56%, var(--star) 2px, transparent 2.8px),
+    radial-gradient(circle at 36% 91%, var(--star) 1.5px, transparent 2.4px);
+  background-size: 25rem 19rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .defense-stars::before {
+    animation: defense-starfall 38s linear infinite;
+    --fall-distance: 16rem;
+  }
+
+  .defense-stars::after {
+    animation: defense-starfall 49s linear infinite;
+    --fall-distance: 19rem;
+  }
+}
+
+@keyframes defense-starfall {
+  from { background-position-y: 0; }
+  to { background-position-y: var(--fall-distance); }
+}
