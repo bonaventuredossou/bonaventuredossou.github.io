@@ -28,7 +28,7 @@
   letter-spacing: -.028em;
   margin: 0 0 .6em;
 }
-.defense-end { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #b7bfb3; }
+.defense-end { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #b7bfb3; }
 
 .defense-figure {
   margin: 2rem 0;
