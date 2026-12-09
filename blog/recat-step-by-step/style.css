@@ -1,0 +1,94 @@
+.recat-page { color: #162f32; background: #f8f6ee; }
+.recat-wrap { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+.recat-hero {
+  background: radial-gradient(ellipse at 86% 10%, #387471, transparent 58%), #143a3c;
+  color: #fff8e7;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.recat-hero h1 { font: 500 clamp(3rem, 9vw, 7rem)/1 var(--serif); margin: .16em 0; }
+.recat-hero h1 em { color: #f9ce9a; }
+.recat-hero p { max-width: 42rem; }
+.recat-hero-example { font-size: 1rem; }
+.recat-links { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin-top: 1.25rem; }
+.recat-layout { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); padding-block: 2rem 5rem; }
+.recat-steps { position: sticky; top: 1rem; align-self: start; background: #e6efea; padding: .85rem 1rem; border-radius: .6rem; }
+.recat-steps ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.recat-steps a { display: block; text-decoration-color: #729993; }
+.recat-note { margin: 0 0 1.8rem; color: #38585a; }
+.recat-step + .recat-step { margin-top: 4rem; }
+.recat-step h2 { font: 600 clamp(1.8rem, 4.5vw, 3rem)/1.08 var(--serif); margin: 0; }
+.recat-lab { padding: clamp(.9rem, 3vw, 1.5rem); background: #e6efea; border: 1px solid #a4c0b5; border-radius: .6rem; }
+.recat-lab h3 { font: 600 clamp(1.4rem, 4vw, 2rem)/1.1 var(--serif); margin: 0; }
+.recat-lab label { display: block; font-weight: 600; }
+.recat-lab input[type="range"] { display: block; width: 100%; margin: .3rem 0 1rem; }
+.recat-lab output { float: right; }
+.recat-lab button { background: #fffaf1; color: #1a4b47; border: 1px solid #557e78; padding: .35rem .7rem; border-radius: .3rem; cursor: pointer; }
+.recat-lab fieldset { border: 1px solid #a4c0b5; padding: .5rem .8rem; }
+.recat-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem; }
+.recat-values div { background: #fdfbf1; padding: .5rem .6rem; border-radius: .3rem; }
+.recat-values dt { font-size: .8rem; }
+.recat-values dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.recat-bars > div { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(2rem, 2fr) auto; gap: .55rem; align-items: center; margin: .3rem 0; font-size: .85rem; }
+.recat-track { display: block; height: .65rem; background: #cbdcd2; border-radius: 1rem; }
+.recat-track span { display: block; height: 100%; background: #28716b; border-radius: inherit; }
+.recat-end { margin-top: 3rem; }
+@media (max-width: 760px) {
+  .recat-layout { grid-template-columns: 1fr; }
+  .recat-steps { position: static; }
+}
+
+.recat-byline { color: #d2e6da; font-size: .94rem; }
+.recat-illustration {
+  margin: clamp(1rem, 3vw, 2.25rem) 0 0;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border-radius: .85rem;
+  background: #fffdf4;
+  border: 1px solid #bdcdc2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem clamp(1rem, 4vw, 3rem);
+}
+.confidence-question h2 { font: 600 clamp(1.65rem, 4vw, 2.7rem)/1.1 var(--serif); margin: 0 0 .75rem; }
+.confidence-question ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.confidence-question li { padding: .45rem .65rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .7rem; border-radius: .35rem; background: #f3f0e5; }
+.confidence-question li span { font-size: .85rem; }
+.confidence-question .choice-wrong { background: #f4e1d6; color: #853c29; }
+.confidence-question .choice-right { background: #e1eee2; color: #285942; }
+.confidence-label { margin: 0 0 .7rem; font-weight: 700; }
+.confidence-row { display: grid; grid-template-columns: 1fr auto; margin-bottom: .7rem; gap: .15rem .65rem; font-size: .95rem; }
+.confidence-track { grid-column: 1 / -1; height: .75rem; background: #edece2; border-radius: 1rem; overflow: hidden; }
+.confidence-track span { display: block; height: 100%; border-radius: inherit; }
+.confidence-raw { width: 90%; background: #ad5b42; }
+.confidence-adjusted { width: 29.7%; background: #29766b; }
+.confidence-comparison button { background: #e6efea; color: #1e5651; border: 1px solid #69938a; padding: .3rem .65rem; border-radius: .25rem; cursor: pointer; font-size: .9rem; }
+.confidence-comparison p:last-child, .recat-illustration figcaption { margin: .7rem 0 0; font-size: .86rem; color: #375755; }
+.recat-illustration figcaption { grid-column: 1 / -1; border-top: 1px solid #d4ddd2; padding-top: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .confidence-comparison.is-demonstrating .confidence-adjusted { animation: recat-correct .85s ease-out both; }
+}
+@keyframes recat-correct { from { width: 90%; background: #ad5b42; } to { width: 29.7%; background: #29766b; } }
+.recat-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.recat-flow div { padding: .75rem; border-radius: .4rem; background: #e6efea; }
+.recat-flow span { display: block; font-size: .92rem; }
+.recat-equation { margin-block: .75rem; padding-inline: .75rem; overflow-x: auto; background: #eeeede; border-inline-start: 3px solid #7fa598; }
+.recat-math-list { padding-inline-start: 1.45rem; }
+.recat-table { overflow-x: auto; }
+.recat-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .93rem; }
+.recat-table caption { font-weight: 600; text-align: left; }
+.recat-table th, .recat-table td { padding: .4rem .55rem; border-bottom: 1px solid #bfcfc4; text-align: left; }
+.recat-source { font-size: .85rem; color: #38585a; }
+@media (max-width: 620px) {
+  .recat-illustration, .recat-flow { grid-template-columns: 1fr; }
+}
+
+.recat-results-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.recat-results-stats div { background: #e6efea; padding: .6rem; border-radius: .35rem; }
+.recat-results-stats dt { font-size: .82rem; }
+.recat-results-stats dd { margin: 0; font: 600 clamp(1.45rem, 5vw, 2.4rem)/1.15 var(--serif); }
+.recat-result-figure { margin: 1.4rem 0 2rem; background: white; border: 1px solid #bdcdc2; }
+.recat-result-figure img { display: block; width: 100%; height: auto; }
+.recat-result-figure figcaption { padding: .55rem .7rem; font-size: .86rem; background: #e6efea; }

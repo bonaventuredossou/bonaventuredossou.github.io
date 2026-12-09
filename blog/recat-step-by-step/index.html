@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Confident Should a Model Be When It’s Wrong? | Bonaventure F. P. Dossou</title>
+  <meta name="description" content="Why can a language model be confident and wrong? Follow one answer through ReCAT’s six steps, from token probabilities to calibrated confidence.">
+  <link rel="canonical" href="https://bonaventuredossou.github.io/blog/recat-step-by-step/">
+  <link rel="stylesheet" href="../assets/blog.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body class="recat-page">
+  <a class="skip-link" href="#guide">Skip to the guide</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html"><span class="brand-mark">BD</span><span>Bonaventure F. P. Dossou</span></a>
+    <nav aria-label="Primary navigation"><a href="../index.html">Research Notes</a><a href="../../index.html#publications">Publications</a></nav>
+  </header>
+  <main id="guide">
+    <header class="recat-hero">
+      <div class="recat-wrap">
+        <h1>How confident should a model be <em>when it’s wrong?</em></h1>
+        <p>A model can produce an answer and sound very sure of it. ReCAT asks how much confidence the evidence warrants. Follow one answer from its raw signals to a probability of correctness.</p>
+        <p class="recat-byline">By <strong>Bonaventure F. P. Dossou</strong> · Interactive research guide</p>
+        <div class="recat-links"><a href="recat_step_by_step_english.pdf">Open the original step-by-step PDF</a><a href="https://arxiv.org/abs/2612.12449">Read the paper</a></div>
+      </div>
+    </header>
+    <div class="recat-wrap">
+      <figure class="recat-illustration" aria-labelledby="confidence-title">
+        <div class="confidence-question">
+          <h2 id="confidence-title">Which city is the capital of Senegal?</h2>
+          <ul>
+            <li class="choice-wrong"><strong>A. Saint-Louis</strong><span>Model’s answer</span></li>
+            <li><strong>B. Thiès</strong></li>
+            <li class="choice-right"><strong>C. Dakar</strong><span>Reference answer</span></li>
+          </ul>
+        </div>
+        <div class="confidence-comparison">
+          <p class="confidence-label">Confidence that A is correct</p>
+          <div class="confidence-row"><span>Model self-evaluation</span><strong>90%</strong><div class="confidence-track" aria-hidden="true"><span class="confidence-raw"></span></div></div>
+          <div class="confidence-row"><span>ReCAT estimate</span><strong>29.7%</strong><div class="confidence-track" aria-hidden="true"><span class="confidence-adjusted"></span></div></div>
+          <button type="button" id="confidence-apply" hidden>Show what ReCAT changes</button>
+          <p id="confidence-caption" aria-live="polite">The answer stays A. The estimate of its correctness drops by 60.3 percentage points.</p>
+        </div>
+        <figcaption>Fictional numbers from the worked guide. Dakar is shown here so you can check the example. The reference answer is used to evaluate the estimate.</figcaption>
+      </figure>
+    </div>
+    <div class="recat-wrap recat-layout">
+      <nav class="recat-steps" aria-label="Guide steps"><ol>
+        <li><a href="#example">Start with the Senegal question</a></li>
+        <li><a href="#signals">1. Read the model’s four signals</a></li>
+        <li><a href="#standardize">2. Make sense of the signals</a></li>
+        <li><a href="#bayes">3. Learn the weights using Bayes’ rule</a></li>
+        <li><a href="#draws">4. Approximate the distribution and draw samples</a></li>
+        <li><a href="#uncertainty">5. Distinguish probability from uncertainty</a></li>
+        <li><a href="#metrics">6. Understand the bound and interpret the metrics</a></li>
+        <li><a href="#results">What the AfroBench evaluation shows</a></li>
+      </ol></nav>
+      <div class="recat-content">
+        <p class="recat-note">The first six steps use the same fictional answer throughout. The last section reports results from AfroBench. The original PDF is available alongside the web walkthrough.</p>
+        <section class="recat-step" id="example" aria-labelledby="example-title">
+          <h2 id="example-title">Start with the Senegal question</h2>
+          <p>The model answers Saint-Louis, rates its answer at 90%, and the reference answer is Dakar. Follow the same answer through all six steps.</p>
+          <div class="recat-walkthrough">
+<p>Let \(x\) be the question, \(\hat y\) the answer already generated, and \(z\) its correctness label. Here \(\hat y=A\) and \(z=0\). ReCAT receives the generated answer and its confidence signals. During calibration it learns from labeled answers. When it scores a new answer, it predicts correctness before seeing the validation label.</p>
+<div class="recat-flow"><div><strong>Calibration</strong><span>Labeled answers → fit one calibrator per checkpoint → distribution over coefficients</span></div><div><strong>New answer</strong><span>Answer, signals, task and length → probability for each draw → mean and disagreement</span></div></div>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=1">Original guide, page 1 ↗</a></p>
+
+        </section>
+        <section class="recat-step" id="signals" aria-labelledby="signals-title">
+          <h2 id="signals-title">1. Read the model’s four signals</h2>
+          <p>Inspect what the model generates and how it rates its own answer.</p>
+          <div class="recat-walkthrough">
+<p>At position \(t\), the model assigns each token \(w\) probability \(p_t(w)=p_M(w\mid x,\hat y_{&lt;t})\). The fictional vocabulary is A, B, C, D with probabilities 0.80 for A, 0.05 for B, 0.10 for C, and 0.05 for D. The generated answer has a single token, A, so \(L=1\)</p>
+<ol class="recat-math-list">
+<li><strong>Mean log-likelihood</strong><div class="recat-equation">\[\ell_{\rm seq}=\frac1L\sum_{t=1}^L\log p_t(\hat y_t)=\log(0.80)\approx-0.2231\]</div><p>Average the log probability of the tokens actually generated. The baseline is \(\exp(\ell_{\rm seq})=0.80\)</p></li>
+<li><strong>Mean token entropy</strong><div class="recat-equation">\[H(p_t)=-\sum_w p_t(w)\log p_t(w),\qquad \bar H_{\rm token}=\frac1L\sum_{t=1}^L H(p_t)\approx0.7083\]</div><p>Entropy measures how spread out the vocabulary distribution is, in nats. The baseline is \(\exp(-\bar H_{\rm token})\)</p></li>
+<li><strong>Minimum token probability</strong><div class="recat-equation">\[p_{\min}=\min_{1\le t\le L}p_t(\hat y_t)=0.80\]</div><p>For an empty answer, the paper uses the end-of-sequence token to compute these first three signals and keeps \(L=0\)</p></li>
+<li><strong>Self-evaluation P(True)</strong><div class="recat-equation">\[p_{\rm true}=\frac{e^{a_T}}{e^{a_T}+e^{a_F}}=\frac{0.18}{0.18+0.02}=0.90\]</div><p>Present the question and answer A again. The log-likelihoods \(a_T\) and \(a_F\) correspond to the two possible verdicts.</p></li>
+</ol>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=2">Original guide, page 2 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="signal-lab">
+ <h3 id="signal-lab">Try the four signals</h3>
+ <p>Change the probability assigned to token A. The remaining mass keeps the original B:C:D ratio of 1:2:1. The True/False verdict varies independently.</p>
+ <label>Token A probability <output id="token-value">80%</output><input id="token" type="range" min="1" max="99" value="80"></label>
+ <label>Self-evaluation P(True) <output id="verdict-value">90%</output><input id="verdict" type="range" min="0" max="100" value="90"></label>
+ <dl class="recat-values" id="signal-values"></dl>
+ <button type="button" id="signal-reset">Reset to the guide</button>
+ </section>
+        </section>
+        <section class="recat-step" id="standardize" aria-labelledby="standardize-title">
+          <h2 id="standardize-title">2. Make sense of the signals</h2>
+          <p>Put the raw signals on calibration scales, then combine shared, task, and length effects.</p>
+          <div class="recat-walkthrough">
+<p>Standardize the raw vector \(s=(\ell_{\rm seq},\bar H_{\rm token},p_{\min},p_{\rm true})\) using calibration means \(\mu\) and standard deviations \(\sigma^{\rm cal}\). Apply the same procedure to log answer length and clip at \([-5,5]\)</p>
+<div class="recat-equation">\[u_j=\operatorname{clip}_{[-5,5]}\!\left(\frac{s_j-\mu_j}{\sigma^{\rm cal}_j}\right),\qquad v=\operatorname{clip}_{[-5,5]}\!\left(\frac{\log(1+L)-\mu_L}{\sigma^{\rm cal}_L}\right)\]</div>
+<div class="recat-table"><table><caption>Fictional calibration statistics from the guide</caption><thead><tr><th>Variable</th><th>Value</th><th>Mean</th><th>Standard deviation</th><th>Result</th></tr></thead><tbody>
+<tr><th>\(\ell_{\rm seq}\)</th><td>−0.2231</td><td>−0.5231</td><td>0.30</td><td>\(u_1=1\)</td></tr>
+<tr><th>\(\bar H_{\rm token}\)</th><td>0.7083</td><td>0.9083</td><td>0.20</td><td>\(u_2=-1\)</td></tr>
+<tr><th>\(p_{\min}\)</th><td>0.80</td><td>0.60</td><td>0.20</td><td>\(u_3=1\)</td></tr>
+<tr><th>\(p_{\rm true}\)</th><td>0.90</td><td>0.70</td><td>0.20</td><td>\(u_4=1\)</td></tr>
+<tr><th>\(\log(1+L)\)</th><td>0.6931</td><td>1.1931</td><td>0.50</td><td>\(v=-1\)</td></tr>
+</tbody></table></div>
+<p>For \(f=(u,g,v)\) \(g\) is the task (multiple choice here). The logit combines shared linear and quadratic effects, task-specific adjustments, and length effects or interactions. The intercept is \(\alpha\)</p>
+<div class="recat-equation">\[\eta_\theta(f)=\underbrace{\alpha+\sum_{j=1}^4(\beta_j u_j+\gamma_j u_j^2)}_{\text{shared}}+\underbrace{a_g+\sum_{j=1}^4 b_{gj}u_j}_{\text{task}}+\underbrace{\beta_Lv+\sum_{j=1}^4d_jvu_j}_{\text{length}}\]</div>
+<p>In the example, shared linear contributions are 0.20 + 0.10 + 0.25 + 0.05. Quadratic contributions total 0.05 and \(\alpha=-0.40\), giving +0.25. The task terms give −0.45 − 0.40 = −0.85. The length terms give \(v(0.15+0.15)=-0.30\). The total logit is −0.90. The sigmoid gives about 28.9% for this one coefficient setting.</p>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=3">Original guide, page 3 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="logit-lab">
+ <h3 id="logit-lab">Assemble the worked logit</h3>
+ <p>Start with the guide’s standardized vector (1, −1, 1, 1) and length value −1. Toggle a contribution to see how it changes the single-setting probability.</p>
+ <fieldset id="logit-terms"><legend>Contributions</legend>
+ <label><input type="checkbox" value="0.25" checked> Shared +0.25</label>
+ <label><input type="checkbox" value="-0.85" checked> Task −0.85</label>
+ <label><input type="checkbox" value="-0.30" checked> Length −0.30</label>
+ </fieldset>
+ <p id="logit-result" aria-live="polite"></p>
+ </section>
+        </section>
+        <section class="recat-step" id="bayes" aria-labelledby="bayes-title">
+          <h2 id="bayes-title">3. Learn the weights using Bayes’ rule</h2>
+          <p>Follow the toy Bayesian update from two equally plausible settings to their posterior weights.</p>
+          <div class="recat-walkthrough">
+<p>Calibrate on labeled answers \(D=\{(f_i,z_i)\}_{i=1}^N\). With \(\pi_i=\sigma(\eta_\theta(f_i))\), each correct answer contributes \(\pi_i\) and each error contributes \(1-\pi_i\). The likelihood assumes the observations are independent given the coefficients.</p>
+<div class="recat-equation">\[p(D\mid\theta)=\prod_{i=1}^N\pi_i^{z_i}(1-\pi_i)^{1-z_i},\qquad p(\theta\mid D)=\frac{p(D\mid\theta)p(\theta)}{p(D)}\]</div>
+<p>Independent zero-centered Gaussian priors have standard deviation \(\lambda=1\) on \(\alpha,\beta_j,\beta_L\) and \(\lambda/2\) on \(\gamma_j,a_g,b_{gj},d_j\). A weight of 1 incurs a penalty of 0.5 with standard deviation 1 and 2 with standard deviation 0.5.</p>
+<p>Give two settings equal prior weights. For one correct and one incorrect answer, \(\theta_1\) predicts 0.80 and 0.25 and \(\theta_2\) predicts 0.60 and 0.45. Their likelihoods are \(0.80(1-0.25)=0.60\) and \(0.60(1-0.45)=0.33\). Normalize their weighted likelihoods to obtain posterior weights 0.645 and 0.355. ReCAT applies this reasoning over continuous coefficients.</p>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=4">Original guide, page 4 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="bayes-lab">
+ <h3 id="bayes-lab">Update the two coefficient settings</h3>
+ <p>The two likelihoods stay at 0.60 and 0.33. Move the prior weight on θ₁ and see how observing the same labeled answers changes the balance.</p>
+ <label>Prior weight on θ₁ <output id="prior-value">50%</output><input id="prior" type="range" min="0" max="100" value="50"></label>
+ <dl class="recat-values" id="bayes-values"></dl>
+ </section>
+        </section>
+        <section class="recat-step" id="draws" aria-labelledby="draws-title">
+          <h2 id="draws-title">4. Approximate the distribution and draw samples</h2>
+          <p>See how a Laplace approximation turns coefficient uncertainty into plausible logits for the same answer.</p>
+          <div class="recat-walkthrough">
+<p>The Laplace approximation centers a Gaussian at the posterior mode \(\hat\theta\). Its covariance is the inverse of \(A\), the negative Hessian of the log posterior at the mode. In one dimension, curvature \(A=4\) gives variance \(1/4\) and standard deviation \(1/2\)</p>
+<div class="recat-equation">\[\hat\theta=\arg\max_\theta p(\theta\mid D),\qquad A=-\left.\nabla^2_\theta\log p(\theta\mid D)\right|_{\hat\theta},\qquad q(\theta)=\mathcal N(\hat\theta,A^{-1})\]</div>
+<p>The feature vector \(\phi(f)\) collects the terms that multiply the coefficients. Projecting the Gaussian onto the logit gives \(\mu_f=\phi^\top\hat\theta\) and \(s_f^2=\phi^\top A^{-1}\phi\). For \(\phi=(1,2)^\top\) and \(A^{-1}=\operatorname{diag}(0.20;\,0.04)\), the variance is 0.36 and \(s_f=0.60\)</p>
+<div class="recat-equation">\[\eta^{(k)}=\mu_f+s_f\epsilon^{(k)},\qquad \epsilon^{(k)}\sim\mathcal N(0,1),\qquad p^{(k)}=\sigma(\eta^{(k)})\]</div>
+<p>For answer A, use \(\mu_f=-0.90\) and \(s_f=0.60\). The example follows four draws. The paper uses \(K=2\,048\) draws in antithetic pairs \(\epsilon,-\epsilon\)</p>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=5">Original guide, page 5 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="draws-lab">
+ <h3 id="draws-lab">Move the logit distribution</h3>
+ <p>Keep the guide’s four standard-normal draws fixed at −1, +1, −0.30, and +0.30. Change the center and spread to see how each plausible logit becomes a probability. The paper uses 2,048 draws.</p>
+ <label>Mean logit μ <output id="center-value">−0.90</output><input id="center" type="range" min="-5" max="5" step=".05" value="-.90"></label>
+ <label>Logit standard deviation s <output id="spread-value">0.60</output><input id="spread" type="range" min="0" max="3" step=".05" value=".60"></label>
+ <div id="draw-values" class="recat-bars"></div>
+ <dl class="recat-values" id="draw-summary"></dl>
+ <button type="button" id="draw-reset">Reset to the guide</button>
+ </section>
+        </section>
+        <section class="recat-step" id="uncertainty" aria-labelledby="uncertainty-title">
+          <h2 id="uncertainty-title">5. Distinguish probability from uncertainty</h2>
+          <p>Compare the predictive mean with disagreement across plausible calibrators.</p>
+          <div class="recat-walkthrough">
+<p>Apply the sigmoid to each logit before averaging. Adding the four probabilities and dividing by four gives approximately 0.2972. The estimated probability that answer A is incorrect is about 70.3%.</p>
+<div class="recat-equation">\[\bar p\approx\frac1K\sum_k p^{(k)},\qquad I_{\rm epi}=h(\bar p)-\mathbb E_q[h(P)],\qquad h(p)=-p\log p-(1-p)\log(1-p)\]</div>
+<p>Here \(P=p_\theta(z=1\mid f)\). For the four draws, the entropy gap is about \(0.6085-0.5889=0.0196\) nat. Two sets of draws can share a mean of 25% and disagree substantially. The low- and high-disagreement examples in the original give 0.0045 and 0.0793 nats.</p>
+<div class="recat-equation">\[s_{\rm MI}(f;\delta)=\max\!\left(0,\bar p-\sqrt{\frac{I_{\rm epi}}{2\delta}}\right)\]</div>
+<p>At \(\delta=0.1\) the penalty is about 0.3131, so A’s cautious ranking score is 0. Its estimated probability of correctness is still 29.7%.</p>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=6">Original guide, page 6 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="uncertainty-lab">
+ <h3 id="uncertainty-lab">Same mean, different disagreement</h3>
+ <p>These illustrative pairs always average to 25%. Spread them apart to see how the epistemic mutual information changes. The cautious score is used for ranking, while the mean remains the probability estimate.</p>
+ <label>Distance from the 25% mean <output id="distance-value">5 points</output><input id="distance" type="range" min="0" max="25" value="5"></label>
+ <div id="uncertainty-values" class="recat-bars"></div>
+ <dl class="recat-values" id="uncertainty-summary"></dl>
+ </section>
+        </section>
+        <section class="recat-step" id="metrics" aria-labelledby="metrics-title">
+          <h2 id="metrics-title">6. Understand the bound and interpret the metrics</h2>
+          <p>See what the cautious score bounds and how the paper evaluates probability quality and ranking.</p>
+          <div class="recat-walkthrough">
+<p>Under \(q\), let \(P=p_\theta(z=1\mid f)\) and \(\mathbb E_q P=\bar p\). The mutual information is the mean Bernoulli KL divergence. Pinsker’s inequality bounds it below by twice the variance. Markov’s inequality then bounds the tail.</p>
+<div class="recat-equation">\[I_{\rm epi}=\mathbb E_q[\mathrm{KL}(\mathrm{Bern}(P)\Vert\mathrm{Bern}(\bar p))]\ge 2\mathbb E_q[(P-\bar p)^2],\qquad \Pr_q(P\ge s_{\rm MI})\ge1-\delta\]</div>
+<p>At \(\delta=0.1\) the bound covers at least 90% of the calibrator probability mass under \(q\) with exact expectations. When \(I_{\rm epi}=0\) \(P=\bar p\) almost surely. The code approximates the expectations with draws.</p>
+<div class="recat-equation">\[\mathrm{Brier}=\frac1n\sum_i(p_i-z_i)^2,\qquad \mathrm{ECE}=\sum_b\frac{|B_b|}{n}|\bar p_b-\bar z_b|\]</div>
+<p>For A, \(z=0\), so the Brier contribution drops from \(0.90^2=0.81\) to about \(0.2972^2=0.0883\). ECE uses ten equal-width bins. Two scores of 0.81 and 0.83 with one correct answer give a bin gap of \(|0.82-0.50|=0.32\) weighted by the share of observations in the bin.</p>
+<p>For scores (0.90 → 0.80 → 0.40 → 0.10) and correctness labels (1, 0, 1, 0), three of four correct/incorrect pairs are ordered correctly, so AUROC is 3/4. The risks at successive cutoffs are \(0,\,1/2,\,1/3,\,1/2\) with discrete mean AURC \(1/3\)</p>
+          </div>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=7">Original guide, page 7 ↗</a></p>
+          <section class="recat-lab" aria-labelledby="metric-lab">
+ <h3 id="metric-lab">Keep only the top-scoring answers</h3>
+ <p>The guide’s answers are ordered by score from 0.90 to 0.80 to 0.40 to 0.10, with correctness labels 1, 0, 1, and 0.</p>
+ <label>Number to keep <output id="keep-value">4</output><input id="keep" type="range" min="1" max="4" value="4"></label>
+ <p id="risk-result" aria-live="polite"></p>
+ </section>
+        </section>
+        <section class="recat-step" id="results" aria-labelledby="results-title">
+          <h2 id="results-title">What the AfroBench evaluation shows</h2>
+          <p>The example with Senegal shows how the calculation works. The paper tests whether the same method improves confidence on answers actually generated by language models.</p>
+          <dl class="recat-results-stats"><div><dt>Checkpoints</dt><dd>8</dd></div><div><dt>NLP tasks</dt><dd>13</dd></div><div><dt>Language codes</dt><dd>65</dd></div></dl>
+          <p>Each checkpoint uses 40,328 calibration answers and 28,305 validation answers in the full setting. The confidence methods score the same generated answers.</p>
+
+          <h3>Does ReCAT rank correct answers higher?</h3>
+          <p>Across all eight checkpoints, ReCAT improves AUROC and AURC over each individual confidence signal. AUROC measures how well correct answers rank above errors. AURC measures retained-answer risk across coverage levels.</p>
+          <div class="recat-table"><table><caption>Table 1 of the paper · ReCAT versus the strongest individual ranking signal</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Best signal</th><th scope="col">Signal AUROC ↑</th><th scope="col">ReCAT AUROC ↑</th><th scope="col">Signal AURC ↓</th><th scope="col">ReCAT AURC ↓</th></tr></thead><tbody>
+<tr><th scope="row">Gemma 1.1 7B</th><td>Minimum token probability</td><td>0.8231</td><td><strong>0.8701</strong></td><td>0.6532</td><td><strong>0.6246</strong></td></tr>
+<tr><th scope="row">Llama 2 7B</th><td>Minimum token probability</td><td>0.8125</td><td><strong>0.9472</strong></td><td>0.7858</td><td><strong>0.7293</strong></td></tr>
+<tr><th scope="row">Llama 3 8B</th><td>Minimum token probability</td><td>0.8207</td><td><strong>0.8834</strong></td><td>0.5828</td><td><strong>0.5363</strong></td></tr>
+<tr><th scope="row">LLaMAX3 8B</th><td>Minimum token probability</td><td>0.7975</td><td><strong>0.8741</strong></td><td>0.5754</td><td><strong>0.5260</strong></td></tr>
+<tr><th scope="row">Llama 3.1 8B</th><td>Minimum token probability</td><td>0.8238</td><td><strong>0.8748</strong></td><td>0.5215</td><td><strong>0.4791</strong></td></tr>
+<tr><th scope="row">AfroLlama V1</th><td>Minimum token probability</td><td>0.8550</td><td><strong>0.8972</strong></td><td>0.6855</td><td><strong>0.6497</strong></td></tr>
+<tr><th scope="row">Gemma 2 9B</th><td>Mean token entropy</td><td>0.8012</td><td><strong>0.8742</strong></td><td>0.4999</td><td><strong>0.4402</strong></td></tr>
+<tr><th scope="row">Aya-101</th><td>Minimum token probability</td><td>0.7513</td><td><strong>0.8542</strong></td><td>0.4467</td><td><strong>0.3677</strong></td></tr>
+          </tbody></table></div>
+
+          <h3>What happens to high-confidence errors?</h3>
+          <p>Relative to P(True), Brier scores fall by <strong>60.3% to 92.2%</strong> across the checkpoints. Across cutoffs of 50%, 80% and 95% and all eight checkpoints, mean confidence drops by <strong>40.7–91.4 percentage points</strong> for incorrect answers and <strong>18.7–63.3 points</strong> for correct answers. At a 50% cutoff on Gemma, the resulting review policy would flag 89.3% of errors and 44.9% of correct answers. The cutoff therefore matters for how much review you take on.</p>
+<figure class="recat-result-figure">
+<a href="figures/confidence-adjustment.png" aria-label="Open full-size figure"><img src="figures/confidence-adjustment.png" width="6000" height="2850" loading="lazy" alt="Confidence falls more for errors than for correct answers across original confidence thresholds."></a>
+<figcaption>Figure 1 · Adjusted mean confidence, confidence reductions, and counts that fall below each original confidence cutoff.</figcaption></figure>
+          <p>Calibration can still be off within a subgroup. LLaMAX3 answers originally scored at least 95% have an adjusted mean of about 64.3%, while 48.5% are actually correct.</p>
+
+          <h3>Can calibration transfer to a language left out of fitting?</h3>
+          <p>Zero-Language removes the target language code from calibration and keeps the same validation answers. Macro-average ECE goes from <strong>0.1059</strong> with full calibration to <strong>0.1083</strong> with the code excluded, still <strong>78.4% below P(True)</strong>. The comparison against baselines is more consistent for probabilities than for ranking. Average stability also masks harder cases. Brier score worsens relative to Full in 91.5% of pairs, typically by a small amount.</p>
+          <div class="recat-table"><table><caption>Figure 2 · Single-code holdout across checkpoint–language pairs</caption><thead><tr><th scope="col">Metric</th><th scope="col">Valid pairs</th><th scope="col">Mean absolute change from Full</th><th scope="col">Win rate against baseline</th></tr></thead><tbody>
+          <tr><th scope="row">AUROC ↑</th><td>503</td><td>0.0026</td><td>62.2%</td></tr>
+          <tr><th scope="row">AURC ↓</th><td>520</td><td>0.0014</td><td>57.1%</td></tr>
+          <tr><th scope="row">Brier ↓</th><td>520</td><td>0.0014</td><td>98.5%</td></tr>
+          <tr><th scope="row">ECE ↓</th><td>520</td><td>0.0051</td><td>95.8%</td></tr>
+          </tbody></table></div>
+          <p>The ranking comparison uses the strongest individual confidence signal for each pair and metric. Brier and ECE use P(True). AUROC is undefined for 17 pairs with only one correctness label.</p>
+<figure class="recat-result-figure">
+<a href="figures/language-transfer.png" aria-label="Open full-size figure"><img src="figures/language-transfer.png" width="3678" height="1637" loading="lazy" alt="Per-language results for AUROC, AURC, Brier score and ECE after the target code is excluded."></a>
+<figcaption>Figure 2 · The upper panels compare Zero-Language with Full. The lower panels show the advantage over the strongest available baseline.</figcaption></figure>
+          <h3>What if related languages are left out too?</h3>
+          <p>The paper repeats the comparison across seven overlapping linguistic groups. Moving from Zero-Language to Zero-Cluster changes AUROC, AURC, Brier and ECE by <strong>0.0043, 0.0024, 0.0021 and 0.0092</strong> in mean absolute terms. Excluding the 24 Bantu codes removes 13,498 examples, or 33.5% of the calibration data. Relative to Zero-Language, AUROC drops by 0.0017 and ECE rises by 0.0047 on average. These experiments describe transfer under the tested exclusions. They leave open how much of the change comes from linguistic relatedness and how much comes from removing calibration examples.</p>
+<figure class="recat-result-figure">
+<a href="figures/cluster-holdout.png" aria-label="Open full-size figure"><img src="figures/cluster-holdout.png" width="3480" height="1200" loading="lazy" alt="Comparison of single-language and linguistic-group calibration exclusions for all seven groups."></a>
+<figcaption>Figure 3 · Each point is a checkpoint–language comparison within a group. The outlined markers show medians.</figcaption></figure>
+          <h3>Does uncertainty tell us when to rank more cautiously?</h3>
+          <p>Mean epistemic mutual information increases in <strong>508 of 520 pairs (97.7%)</strong> after excluding the target language from calibration. Macro-average MI rises by 9.1%, from 0.0004917 to 0.0005367 nats. The tested uncertainty penalty improves AURC for 38.5% of held-out pairs and worsens it for 49.6%, with a mean AURC increase of 0.00081. The paper therefore keeps the predictive mean as its primary confidence score. Disagreement still tells us something about the evidence available to the calibrator.</p>
+<figure class="recat-result-figure">
+<a href="figures/epistemic-uncertainty.png" aria-label="Open full-size figure"><img src="figures/epistemic-uncertainty.png" width="2992" height="877" loading="lazy" alt="Change in mutual information after language exclusion and effect of the uncertainty penalty on ranking and coverage."></a>
+<figcaption>Figure 4 · The panels compare posterior disagreement after language exclusion, changes in AURC, and the error rate among retained answers.</figcaption></figure>
+          <p><a href="https://arxiv.org/abs/2612.12449">Read the ReCAT paper for the full results and limitations ↗</a></p>
+          <p class="recat-source"><a href="recat_step_by_step_english.pdf#page=8">Original guide, page 8 ↗</a></p>
+
+        </section>
+        <nav class="recat-links recat-end" aria-label="Continue exploring">
+          <a href="../index.html">← All essays</a>
+          <a href="../reliable-african-language-ai/index.html">Reliable African Language AI →</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
