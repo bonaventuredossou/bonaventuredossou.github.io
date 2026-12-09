@@ -10,10 +10,7 @@
 .recat-hero p { max-width: 42rem; }
 .recat-hero-example { font-size: 1rem; }
 .recat-links { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin-top: 1.25rem; }
-.recat-layout { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); padding-block: 2rem 5rem; }
-.recat-steps { position: sticky; top: 1rem; align-self: start; background: #e6efea; padding: .85rem 1rem; border-radius: .6rem; }
-.recat-steps ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
-.recat-steps a { display: block; text-decoration-color: #729993; }
+.recat-layout { max-width: 62rem; padding-block: 2rem 5rem; }
 .recat-note { margin: 0 0 1.8rem; color: #38585a; }
 .recat-step + .recat-step { margin-top: 4rem; }
 .recat-step h2 { font: 600 clamp(1.8rem, 4.5vw, 3rem)/1.08 var(--serif); margin: 0; }
@@ -32,10 +29,6 @@
 .recat-track { display: block; height: .65rem; background: #cbdcd2; border-radius: 1rem; }
 .recat-track span { display: block; height: 100%; background: #28716b; border-radius: inherit; }
 .recat-end { margin-top: 3rem; }
-@media (max-width: 760px) {
-  .recat-layout { grid-template-columns: 1fr; }
-  .recat-steps { position: static; }
-}
 
 .recat-byline { color: #d2e6da; font-size: .94rem; }
 .recat-illustration {

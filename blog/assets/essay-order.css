@@ -1,0 +1,41 @@
+.essay-order {
+  box-sizing: border-box;
+  margin: clamp(2rem, 6vw, 4rem) 0 1.5rem;
+  padding: clamp(.9rem, 3vw, 1.4rem);
+  color: #173a36;
+  background: #edf4ee;
+  border: 1px solid #bdcfc4;
+  border-radius: .75rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.essay-order .essay-order-position {
+  margin: 0 0 .8rem;
+  color: #3f6058;
+  font: 600 .86rem/1.4 system-ui, sans-serif;
+}
+
+.essay-order-position span { display: block; margin-top: .2rem; color: #173a36; }
+.essay-order-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+
+.essay-order .essay-order-link {
+  display: block;
+  min-width: 0;
+  padding: .65rem .8rem;
+  color: #17473f;
+  text-decoration: none;
+  background: #fffdf5;
+  border: 1px solid #b7cbbf;
+  border-radius: .45rem;
+}
+
+.essay-order .essay-order-link:only-child { grid-column: 1 / -1; }
+.essay-order .essay-order-link span { display: block; font: 600 .8rem/1.35 system-ui, sans-serif; }
+.essay-order .essay-order-link strong { display: block; margin-top: .22rem; font-size: 1rem; }
+.essay-order .essay-order-link:hover strong { text-decoration: underline; }
+.essay-order .essay-order-link:focus-visible { outline: 3px solid #317a6a; outline-offset: 2px; }
+
+@media (max-width: 540px) {
+  .essay-order-links { grid-template-columns: 1fr; }
+}
