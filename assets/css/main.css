@@ -5195,3 +5195,41 @@ html.motion-enabled .skill-box.scroll-reveal {
         mask-image: linear-gradient(to bottom, rgba(0,0,0,0.62), rgba(0,0,0,0.16) 75%, transparent 100%) !important;
     }
 }
+
+#logo .profile-roles {
+    margin: .65rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: rgba(255, 255, 255, .76);
+    font-size: .68em;
+    line-height: 1.35;
+}
+
+#logo .profile-roles li {
+    margin: 0 0 .5em;
+    padding: 0;
+}
+
+#logo .profile-roles strong,
+#logo .profile-roles a {
+    display: block;
+}
+
+#logo .profile-roles strong {
+    color: #fff;
+}
+
+#logo .profile-roles a,
+#top .hero-affiliations a {
+    color: #f4fbf7;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    border-bottom: 0;
+}
+
+#logo .profile-roles a:hover,
+#logo .profile-roles a:focus-visible,
+#top .hero-affiliations a:hover,
+#top .hero-affiliations a:focus-visible {
+    color: #fff0c4;
+}
